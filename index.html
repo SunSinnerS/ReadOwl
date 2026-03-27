@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Readowl</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="shop.css"/>
+  <link rel="stylesheet" href="extra.css"/>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="loginContainer"></div>
+
+<!-- ══════════════ APP SHELL ══════════════ -->
+<div class="app hidden" id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🦉</div>
+      <span class="logo-text">Readowl</span>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <a class="nav-item" data-page="home">
+        <span class="nav-icon">🏠</span> Home
+      </a>
+      <a class="nav-item" data-page="library">
+        <span class="nav-icon">📚</span> My library
+      </a>
+      <div class="nav-separator"></div>
+      <a class="nav-item" data-page="shop">
+        <span class="nav-icon">🛍️</span> Shop
+      </a>
+      <a class="nav-item" data-page="news">
+        <span class="nav-icon">📰</span> News
+      </a>
+    </nav>
+
+    <!-- Continue Reading -->
+    <div class="sidebar-footer" id="sidebarContinue">
+      <div class="footer-label">Continue reading</div>
+      <div class="footer-book" id="footerBook">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+    <!-- User -->
+    <div class="user-row" id="userRow">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <span class="user-name" id="userName">…</span>
+      <span class="user-chevron">›</span>
+    </div>
+
+    <!-- Logout -->
+    <button class="logout-btn hidden" id="logoutBtn" title="Sair">
+      <span>🚪</span> Sair
+    </button>
+  </aside>
+
+  <!-- ══ HOME ══ -->
+  <section class="main hidden" id="homeSection" style="padding:0;overflow:hidden"></section>
+
+  <!-- ══ LIBRARY ══ -->
+  <main class="main hidden" id="mainContent">
+    <div class="topbar">
+      <div class="tab-group" id="tabGroup">
+        <div class="tab active" data-tab="shelves">Shelves</div>
+        <div class="tab" data-tab="allbooks">All Books</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" placeholder="Search in My library"/>
+      </div>
+    </div>
+    <div class="content" id="viewShelves">
+      <div class="shelf-section">
+        <div class="shelf-header"><span class="shelf-title">Currently reading</span></div>
+        <div class="shelf-board"><div class="books-row" id="shelfReading"><div class="loading-spinner"></div></div></div>
+      </div>
+      <div class="shelf-section">
+        <div class="shelf-header">
+          <span class="shelf-title">Next up</span>
+          <span class="shelf-link" id="linkNext">Full shelf ›</span>
+        </div>
+        <div class="shelf-board"><div class="books-row" id="shelfNext"><div class="loading-spinner"></div></div></div>
+      </div>
+      <div class="shelf-section">
+        <div class="shelf-header">
+          <span class="shelf-title">Finished</span>
+          <span class="shelf-link" id="linkFinished">Full shelf ›</span>
+        </div>
+        <div class="shelf-board"><div class="books-row" id="shelfFinished"><div class="loading-spinner"></div></div></div>
+      </div>
+    </div>
+    <div class="content hidden" id="viewAllBooks">
+      <div class="all-books-grid" id="allBooksGrid"></div>
+    </div>
+  </main>
+
+  <!-- ══ SHOP ══ -->
+  <section class="main hidden" id="shopSection" style="padding:0;overflow:hidden"></section>
+
+  <!-- ══ NEWS ══ -->
+  <section class="main hidden" id="newsSection" style="padding:0;overflow:hidden"></section>
+
+  <!-- ══ ADMIN ══ -->
+  <section class="main hidden" id="adminSection" style="padding:0;overflow:hidden"></section>
+
+</div>
+
+<!-- FAB (só admin) -->
+<button class="fab hidden" id="fabAdd" title="Add Book">+</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="js/BookStore.js"></script>
+<script src="js/ToastManager.js"></script>
+<script src="js/CoverManager.js"></script>
+<script src="js/ModalManager.js"></script>
+<script src="js/ShelfView.js"></script>
+<script src="js/AllBooksView.js"></script>
+<script src="js/NavigationManager.js"></script>
+<script src="js/ShopStore.js"></script>
+<script src="js/ShopView.js"></script>
+<script src="js/AuthStore.js"></script>
+<script src="js/LoginView.js"></script>
+<script src="js/HomeView.js"></script>
+<script src="js/NewsView.js"></script>
+<script src="js/App.js"></script>
+</body>
+</html>
